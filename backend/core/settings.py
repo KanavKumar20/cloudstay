@@ -8,7 +8,17 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-kz7gm55z9qv%n__hx8)3z@(_s96==kf#oaijm4%b(*uxdlmq$4')
+# Load from environment — NEVER hardcode secrets here
+SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    import warnings
+    SECRET_KEY = 'django-insecure-local-dev-only-do-not-use-in-production'
+    warnings.warn(
+        "WARNING: SECRET_KEY env var is not set. Using insecure default — "
+        "DO NOT deploy to production without setting SECRET_KEY.",
+        RuntimeWarning,
+        stacklevel=1,
+    )
 
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
@@ -70,7 +80,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('DB_NAME', 'cloudstay'),
         'USER': os.environ.get('DB_USER', 'cloudstay_user'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'cloudstay_pass'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),   # set via env var
         'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': os.environ.get('DB_PORT', '5432'),
     }

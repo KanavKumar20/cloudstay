@@ -12,9 +12,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('SECRET_KEY')
 if not SECRET_KEY:
     import warnings
-    SECRET_KEY = 'django-insecure-local-dev-only-do-not-use-in-production'
+    # NOTE: This placeholder is for local dev ONLY.
+    # Always set SECRET_KEY environment variable in production/CI.
+    SECRET_KEY = 'local-dev-placeholder-set-SECRET_KEY-env-var-before-deploying'
     warnings.warn(
-        "WARNING: SECRET_KEY env var is not set. Using insecure default — "
+        "WARNING: SECRET_KEY env var is not set. Using local dev placeholder — "
         "DO NOT deploy to production without setting SECRET_KEY.",
         RuntimeWarning,
         stacklevel=1,

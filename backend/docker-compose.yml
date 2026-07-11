@@ -14,13 +14,13 @@ services:
       - DJANGO_SETTINGS_MODULE=core.settings
       - CLOUD_NAME=AWS
       - CLOUD_REGION=us-east-1
-      - DB_HOST=152.67.188.94    # Oracle Cloud public IP — postgres runs there
-      - DB_NAME=cloudstay
-      - DB_USER=cloudstay_user
-      - DB_PASSWORD=cloudstay_pass
-      - DB_PORT=5432
+      - DB_HOST=${DB_HOST}      # Set on the server: export DB_HOST=<oracle-ip>
+      - DB_NAME=${DB_NAME:-cloudstay}
+      - DB_USER=${DB_USER:-cloudstay_user}
+      - DB_PASSWORD=${DB_PASSWORD}  # Set on the server: export DB_PASSWORD=<your-password>
+      - DB_PORT=${DB_PORT:-5432}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health/"]
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health/" ]
       interval: 30s
       timeout: 10s
       retries: 3

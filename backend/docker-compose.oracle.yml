@@ -10,9 +10,9 @@ services:
     container_name: cloudstay-db
     restart: always
     environment:
-      POSTGRES_DB: cloudstay
-      POSTGRES_USER: cloudstay_user
-      POSTGRES_PASSWORD: cloudstay_pass
+      POSTGRES_DB: ${DB_NAME:-cloudstay}
+      POSTGRES_USER: ${DB_USER:-cloudstay_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}  # Set on server: export DB_PASSWORD=<your-password>
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -35,10 +35,10 @@ services:
       - CLOUD_NAME=Oracle
       - CLOUD_REGION=ap-mumbai-1
       - DB_HOST=postgres
-      - DB_NAME=cloudstay
-      - DB_USER=cloudstay_user
-      - DB_PASSWORD=cloudstay_pass
-      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-cloudstay}
+      - DB_USER=${DB_USER:-cloudstay_user}
+      - DB_PASSWORD=${DB_PASSWORD}  # Set on server: export DB_PASSWORD=<your-password>
+      - DB_PORT=${DB_PORT:-5432}
     depends_on:
       postgres:
         condition: service_healthy
